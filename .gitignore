@@ -9,3 +9,7 @@ desktop.ini
 .vscode/
 .idea/
 *.swp
+
+# Svgz notes
+.svgzfile
+.notes/
