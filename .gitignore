@@ -13,3 +13,8 @@ desktop.ini
 # Svgz notes
 .svgzfile
 .notes/
+
+# Java app
+app/target/
+app/.idea/
+app/.env
