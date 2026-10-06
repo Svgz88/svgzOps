@@ -1,6 +1,10 @@
 name: Build and test pipeline
 
-on: push
+on:
+  push: 
+    branches: [main]
+  pull_request:
+    branches: [main]
 
 jobs:
   build-and-test:
@@ -11,3 +15,6 @@ jobs:
 
       - name: Run the Build Script
         run: ./scripts/build.sh
+
+      - name: Run the test script
+        run: ./scripts/test.sh
