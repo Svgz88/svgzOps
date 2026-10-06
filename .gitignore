@@ -14,7 +14,8 @@ desktop.ini
 .svgzfile
 .notes/
 
-# Java app
+# Java app and local short cut
 app/target/
 app/.idea/
 app/.env
+.envrc
