@@ -22,6 +22,6 @@ jobs:
         run: ./scripts/test-ai.sh
 
       - name: Check the commit messages
-        run: ./script/check-commit-messages.sh
+        run: ./scripts/check-commit-messages.sh
         env:
           BASE_REF: ${{ github.base_ref }}
