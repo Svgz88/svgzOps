@@ -3,4 +3,4 @@ set -euo pipefail
 
 name="Sebbe"
 echo $name
-echo "Hello $name"
+echo "Hello $naame"
