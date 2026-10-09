@@ -18,3 +18,4 @@ desktop.ini
 app/target/
 app/.idea/
 app/.env
+.envrc
