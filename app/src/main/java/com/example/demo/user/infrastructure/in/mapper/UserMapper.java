@@ -1,4 +1,4 @@
-package com.example.demo.user.infrastructure.mapper;
+package com.example.demo.user.infrastructure.in.mapper;
 
 import com.example.demo.user.domain.model.User;
 import com.example.demo.user.infrastructure.out.persistence.UserEntity;

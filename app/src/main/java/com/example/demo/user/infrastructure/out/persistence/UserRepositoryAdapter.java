@@ -2,7 +2,7 @@ package com.example.demo.user.infrastructure.out.persistence;
 
 import com.example.demo.user.domain.port.out.UserRepositoryPort;
 import com.example.demo.user.domain.model.User;
-import com.example.demo.user.infrastructure.mapper.UserMapper;
+import com.example.demo.user.infrastructure.in.mapper.UserMapper;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.stereotype.Component;
@@ -22,6 +22,11 @@ public class UserRepositoryAdapter implements UserRepositoryPort {
     @Override
     public Optional<User> findByUsername(String username) {
         return jpaUserEntityRepository.findByUsername(username).map(userMapper::mapToDomain);
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return jpaUserEntityRepository.findByEmail(email).map(userMapper::mapToDomain);
     }
 
     @Override
