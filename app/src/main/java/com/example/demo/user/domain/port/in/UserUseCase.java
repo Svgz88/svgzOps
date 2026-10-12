@@ -1,12 +1,15 @@
 package com.example.demo.user.domain.port.in;
 
 import com.example.demo.user.domain.model.User;
-import com.example.demo.user.infrastructure.in.rest.dto.RegisterRequest;
 
 import java.util.List;
 
 public interface UserUseCase {
-    void registerUser(RegisterRequest request);
+    void registerUser(RegisterUserCommand registerUserCommand);
+
+    String loginUser(LoginCommand loginCommand);
+
+    void logoutUser(String username);
 
     List<User> getAllUsers();
 
