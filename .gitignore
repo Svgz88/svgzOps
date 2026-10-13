@@ -19,3 +19,5 @@ app/target/
 app/.idea/
 app/.env
 .envrc
+waypoint.db
+node_modules/
