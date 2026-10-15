@@ -1,12 +1,19 @@
 package com.example.demo.user.domain.port.in;
 
+import com.example.demo.user.domain.model.TokenPair;
 import com.example.demo.user.domain.model.User;
-import com.example.demo.user.infrastructure.in.rest.dto.RegisterRequest;
 
 import java.util.List;
+import java.util.UUID;
 
 public interface UserUseCase {
-    void registerUser(RegisterRequest request);
+    void registerUser(RegisterUserCommand registerUserCommand);
+
+    TokenPair loginUser(LoginCommand loginCommand);
+
+    TokenPair refreshSession(UUID refreshTokenId);
+
+    void logoutUser(String username);
 
     List<User> getAllUsers();
 

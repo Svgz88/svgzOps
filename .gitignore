@@ -22,6 +22,7 @@ app/.env
 
 # Node - waypoint
 node_modules/
+waypoint.db
 *.db
 *.db-shm
 *.db-wal
