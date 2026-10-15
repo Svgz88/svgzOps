@@ -27,6 +27,13 @@ public class User {
         this.roles = (roles != null) ? new HashSet<>(roles) : new HashSet<>();
     }
 
+    public User(UUID id, String email, String username, Set<String> roles){
+        this.id = id;
+        this.email = email;
+        this.username = username;
+        this.roles = roles;
+    }
+
     public UUID getId() {
         return id;
     }
