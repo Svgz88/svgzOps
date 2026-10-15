@@ -1,6 +1,6 @@
 package com.example.demo.user.infrastructure.out.jwt;
 
-import com.example.demo.user.domain.model.TokenPayLoad;
+import com.example.demo.user.domain.model.AccessTokenPayLoad;
 import com.example.demo.user.domain.port.out.TokenProviderPort;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -40,10 +40,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         // Extrahera token-sträng. Ta bort "Bearer ", som är 7 tecken.
         String token = authHeader.substring(7);
 
-        Optional<TokenPayLoad> payLoadOptional = tokenProviderPort.extractPayLoad(token);
+        Optional<AccessTokenPayLoad> payLoadOptional = tokenProviderPort.extractAccessPayLoad(token);
 
         if (payLoadOptional.isPresent() && SecurityContextHolder.getContext().getAuthentication() == null) {
-            TokenPayLoad payLoad = payLoadOptional.get();
+            AccessTokenPayLoad payLoad = payLoadOptional.get();
 
             List<SimpleGrantedAuthority> authorities = payLoad.roles().stream().map(SimpleGrantedAuthority::new).collect(Collectors.toList());
 

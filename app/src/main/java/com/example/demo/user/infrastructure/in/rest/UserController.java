@@ -1,5 +1,6 @@
 package com.example.demo.user.infrastructure.in.rest;
 
+import com.example.demo.user.domain.model.TokenPair;
 import com.example.demo.user.domain.port.in.LoginCommand;
 import com.example.demo.user.infrastructure.in.rest.dto.*;
 import com.example.demo.user.domain.port.in.UserUseCase;
@@ -28,9 +29,12 @@ public class UserController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponse> loginUser(@RequestBody LoginCommand loginCommand){
-        String token = useCase.loginUser(loginCommand);
-        return ResponseEntity.status(HttpStatus.OK).body(new LoginResponse(token));
+    public ResponseEntity<TokenPairResponse> loginUser(@RequestBody LoginCommand loginCommand){
+        TokenPair token = useCase.loginUser(loginCommand);
+
+        TokenPairResponse response = new TokenPairResponse(token.accessToken(), token.refreshToken());
+
+        return ResponseEntity.status(HttpStatus.OK).body(response);
     }
 
     @PostMapping("/logout")
