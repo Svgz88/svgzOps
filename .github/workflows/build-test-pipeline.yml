@@ -24,7 +24,7 @@ jobs:
         run: ./scripts/build.sh
 
       - name: Run the test script
-        run: ./scripts/test-ai.sh
+        run: ./scripts/test.sh
 
       - name: Check the commit messages
         run: ./scripts/check-commit-messages.sh
