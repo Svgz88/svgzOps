@@ -1,8 +1,7 @@
 name: Build and test pipeline
 
 on:
-  push: 
-    branches: [main]
+  workflow_call:
   pull_request:
     branches: [main]
 
