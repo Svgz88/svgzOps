@@ -20,6 +20,7 @@ app/.idea/
 app/.env
 .envrc
 scripts/az-variable.sh
+scripts/createDir.sh
 
 # Node - waypoint
 node_modules/
