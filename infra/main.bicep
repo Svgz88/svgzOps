@@ -2,9 +2,15 @@
 param location string = resourceGroup().location
 
 @description('Name of the App Service plan.')
+@minLength(3)
+@maxLength(22)
 param planName string
 
 @description('Plan tier: B1 or P0v3 for the faster alternative.')
+@allowed([
+    'F1'
+    'B1'
+    ])
 param planSku string = 'B1'
 
 @description('Name of the web app. Part of its address, so it must be unique in all of azure.')

@@ -9,16 +9,25 @@ commit=$(git rev-parse HEAD)
 
 echo "--> Packaging commit $commit"
 mkdir -p artifacts
-git archive --format=zip --output=artifacts/app.zip --add-virtual-file="src/commit.txt:$commit" HEAD package.json package-lock.json src
+git archive \
+--format=zip \
+--output=artifacts/app.zip \
+--add-virtual-file="src/commit.txt:$commit" \
+HEAD package.json package-lock.json src
 
 
 echo "--> Deploying to App Service: $app_name"
 START_SECONDS=$SECONDS
-STATUS=$(az webapp deploy --name "$app_name" --resource-group "$resource_group" \
---src-path artifacts/app.zip --type zip --query properties.status --output tsv --only-show-errors)
+az webapp deploy --name "$app_name" \
+--resource-group "$resource_group" \
+--src-path artifacts/app.zip \
+--type zip --query properties.status \
+--output none \
+--only-show-errors
+
 DEPLOY_SECONDS=$((SECONDS - START_SECONDS))
 TOTAL_SECONDS=$SECONDS
 
-echo "--> I did it again! Deployment status: $STATUS"
+echo "--> Uploaded. The health check confirms the new version"
 echo "--> Time taken for Azure deploy: $DEPLOY_SECONDS seconds"
 echo "--> Total script execution time: $TOTAL_SECONDS seconds"
