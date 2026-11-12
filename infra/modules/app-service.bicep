@@ -31,7 +31,7 @@ resource appServiceDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01
     workspaceId: workspaceId
     logs: [
       {
-        category:'AppServiceHTTPLogs'
+        category: 'AppServiceHTTPLogs'
         enabled: true
       }
       {
@@ -41,5 +41,6 @@ resource appServiceDiagnostics 'Microsoft.Insights/diagnosticSettings@2021-05-01
     ]
   }
 }
+
 
 output appServiceUrl string = 'https://${appService.properties.defaultHostName}'
