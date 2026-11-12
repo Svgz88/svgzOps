@@ -22,6 +22,9 @@ param linuxFxVersion string
 @description('Name of the container registry. Letters and digits only, unique in all of Azure.')
 param registryName string
 
+@description('Nameof the Log Analytics workspace')
+param workspaceName
+
 module appServicePlan 'modules/app-service-plan.bicep' = {
   name: 'app-service-plan'
   params: {
@@ -37,6 +40,17 @@ module containerRegistry 'modules/container-registry.bicep' = {
         location: location
         registryName: registryName
     }
+}
+
+module appService 'modules/app-service.bicep' = {
+  name: 'app-service'
+  params: {
+    location: location
+    appName: appName
+    appServicePlanId: appServicePlan.outputs.appServicePlanId
+    linuxFxVersion: linuxFxVersion
+    workspaceId: logAnalytics.outputs.workspaceId
+  }
 }
 
 module appService 'modules/app-service.bicep' = {
