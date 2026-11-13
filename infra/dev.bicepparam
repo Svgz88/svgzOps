@@ -4,7 +4,7 @@ using 'main.bicep'
 var name = 'sebastian'
 
 param planName = 'asp-waypoint-${name}'
-param planSku = 'B1'
+param planSku = 'P0v3'
 param appName = 'app-waypoint-${name}'
 param linuxFxVersion = 'NODE|24-lts'
 

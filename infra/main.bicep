@@ -10,8 +10,9 @@ param planName string
 @allowed([
     'F1'
     'B1'
+    'P0v3'
     ])
-param planSku string = 'B1'
+param planSku string = 'P0v3'
 
 @description('Name of the web app. Part of its address, so it must be unique in all of azure.')
 param appName string
