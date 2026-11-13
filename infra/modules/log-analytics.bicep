@@ -15,4 +15,4 @@ resource logAnalyticsWorkspace 'Microsoft.OperationalInsights/workspaces@2023-09
   }
 }
 
-output workspaceId string = logAnalyticsWorkspace.idm
+output workspaceId string = logAnalyticsWorkspace.id
