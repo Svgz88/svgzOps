@@ -107,8 +107,9 @@ public class JwtTokenAdapter implements TokenProviderPort {
     //TEST
     public static void main(String[] args){
 
-        String secret = "***REMOVED***";
-        JwtTokenAdapter jwtTokenAdapter = new JwtTokenAdapter(secret);
+        byte[] keyBytes = new byte[32];
+        new java.security.SecureRandom().nextBytes(keyBytes);
+        String secret = java.util.Base64.getEncoder().encodeToString(keyBytes);JwtTokenAdapter jwtTokenAdapter = new JwtTokenAdapter(secret);
 
         User user1 = new User(UUID.randomUUID(),"user1","password1","user1@hotmail.com", Set.of("ROLE_USER", "ROLE_ADMIN"));
         User user2 = new User("user2","password2","user2@hotmail.com", Set.of("ROLE_USER"));
